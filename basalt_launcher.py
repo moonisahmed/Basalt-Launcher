@@ -61,6 +61,113 @@ SECTIONS = [
 
 CONFIG_NAME = "basalt_config.json"
 
+# Basalt mark (mark.svg) rendered to a 128px PNG, embedded so the single
+# file needs no asset files. Used for the header logo and window icon.
+LOGO_PNG_B64 = (
+    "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"
+    "/9YJTqXnxGLUAAAAAElFTkSuQmCC"
+)
+
 
 # --------------------------------------------------------------------------
 # Config file handling (no GUI imports - this part is testable headless)
@@ -296,6 +403,8 @@ def run_gui():
             self.title("Basalt Launcher")
             self.geometry("920x720")
             self.minsize(760, 560)
+            self._setup_theme()
+            self.configure(bg="#0E1114")
 
             self.root_folder = None
             self.config = None
@@ -317,21 +426,85 @@ def run_gui():
             self.after(400, self._poll_process)
 
             if os.environ.get("BASALT_LAUNCHER_SELFTEST") == "1":
-                self.after(600, self._selftest_quit)
+                delay = int(os.environ.get("BASALT_LAUNCHER_SELFTEST_MS", "600"))
+                self.after(delay, self._selftest_quit)
+
+        # -- theme ------------------------------------------------------------
+
+        def _setup_theme(self):
+            # Palette taken from Basalt's own dashboard and mark: near-black
+            # background, basalt-grey panels, ember orange accent.
+            BG = "#0E1114"
+            PANEL = "#1A2129"
+            FIELD = "#161C23"
+            BORDER = "#2C353E"
+            TEXT = "#E8EDF2"
+            MUTED = "#8B98A5"
+            ACCENT = "#F2662B"
+            style = ttk.Style(self)
+            style.theme_use("clam")
+            style.configure(".", background=BG, foreground=TEXT,
+                            fieldbackground=FIELD, bordercolor=BORDER,
+                            lightcolor=BORDER, darkcolor=BORDER,
+                            troughcolor=FIELD, font=("Segoe UI", 9))
+            style.configure("TFrame", background=BG)
+            style.configure("TLabel", background=BG, foreground=TEXT)
+            style.configure("Muted.TLabel", foreground=MUTED)
+            style.configure("Title.TLabel", font=("Segoe UI", 14, "bold"))
+            style.configure("TLabelframe", background=BG, bordercolor=BORDER)
+            style.configure("TLabelframe.Label", background=BG, foreground=MUTED,
+                            font=("Segoe UI", 9, "bold"))
+            style.configure("TEntry", fieldbackground=FIELD, foreground=TEXT,
+                            insertcolor=TEXT, padding=3)
+            style.configure("TCombobox", fieldbackground=FIELD, foreground=TEXT,
+                            background=FIELD, padding=3, arrowcolor=TEXT)
+            style.map("TCombobox", fieldbackground=[("readonly", FIELD)],
+                      foreground=[("readonly", TEXT)])
+            self.option_add("*TCombobox*Listbox.background", FIELD)
+            self.option_add("*TCombobox*Listbox.foreground", TEXT)
+            self.option_add("*TCombobox*Listbox.selectBackground", ACCENT)
+            self.option_add("*TCombobox*Listbox.selectForeground", "#0E1114")
+            style.configure("TCheckbutton", background=BG, foreground=TEXT,
+                            indicatorbackground=FIELD, indicatorforeground=TEXT)
+            style.map("TCheckbutton", background=[("active", BG)])
+            style.configure("TButton", background=PANEL, foreground=TEXT,
+                            bordercolor=BORDER, padding=(10, 4), focusthickness=0)
+            style.map("TButton", background=[("active", "#242E38"),
+                                             ("disabled", BG)],
+                      foreground=[("disabled", MUTED)])
+            style.configure("Accent.TButton", background=ACCENT, foreground="#16100B",
+                            font=("Segoe UI", 9, "bold"))
+            style.map("Accent.TButton", background=[("active", "#FF7A3D"),
+                                                    ("disabled", BG)],
+                      foreground=[("disabled", MUTED)])
+            style.configure("Stop.TButton", foreground="#FF6B6B")
+            style.map("Stop.TButton", foreground=[("disabled", MUTED)])
 
         # -- UI construction ------------------------------------------------
 
         def _build_ui(self):
-            top = ttk.Frame(self, padding=(10, 8))
+            header = ttk.Frame(self, padding=(12, 10, 12, 2))
+            header.pack(fill="x")
+            self.logo_img = tk.PhotoImage(data=LOGO_PNG_B64).subsample(3, 3)
+            self.iconphoto(True, self.logo_img)
+            ttk.Label(header, image=self.logo_img).pack(side="left", padx=(0, 10))
+            titles = ttk.Frame(header)
+            titles.pack(side="left")
+            ttk.Label(titles, text="Basalt Launcher", style="Title.TLabel").pack(anchor="w")
+            ttk.Label(titles, text="Local Basalt server control",
+                      style="Muted.TLabel").pack(anchor="w")
+            self.status_label = ttk.Label(header, text="● Stopped", foreground="#8B98A5",
+                                          font=("Segoe UI", 10, "bold"))
+            self.status_label.pack(side="right")
+
+            top = ttk.Frame(self, padding=(12, 4, 12, 6))
             top.pack(fill="x")
-            ttk.Label(top, text="Basalt folder:").pack(side="left")
+            ttk.Label(top, text="Basalt folder:", style="Muted.TLabel").pack(side="left")
             self.folder_label = ttk.Label(top, text="(none selected)", width=52)
             self.folder_label.pack(side="left", padx=(4, 6))
             ttk.Button(top, text="Change folder...", command=self._pick_folder).pack(side="left")
-            self.status_label = ttk.Label(top, text="● Stopped", foreground="#888888")
-            self.status_label.pack(side="right")
 
-            form = ttk.Frame(self, padding=(10, 0))
+            form = ttk.Frame(self, padding=(12, 0))
             form.pack(fill="x")
             for title, section, fields in SECTIONS:
                 group = ttk.LabelFrame(form, text=title, padding=(8, 6))
@@ -353,23 +526,26 @@ def run_gui():
                     var.trace_add("write", lambda *_a: self._mark_dirty())
                     self.vars[(section, key)] = var
 
-            buttons = ttk.Frame(self, padding=(10, 6))
+            buttons = ttk.Frame(self, padding=(12, 8))
             buttons.pack(fill="x")
             self.save_btn = ttk.Button(buttons, text="Save", command=self._save)
             self.save_btn.pack(side="left")
             ttk.Button(buttons, text="Reload", command=self._reload).pack(side="left", padx=6)
-            self.start_btn = ttk.Button(buttons, text="▶ Start server", command=self._start)
+            self.start_btn = ttk.Button(buttons, text="▶ Start server", command=self._start,
+                                        style="Accent.TButton")
             self.start_btn.pack(side="left", padx=(16, 6))
-            self.stop_btn = ttk.Button(buttons, text="■ Stop server", command=self._stop, state="disabled")
+            self.stop_btn = ttk.Button(buttons, text="■ Stop server", command=self._stop,
+                                       state="disabled", style="Stop.TButton")
             self.stop_btn.pack(side="left")
             ttk.Button(buttons, text="Clear log", command=self._clear_log).pack(side="right")
-            self.saved_label = ttk.Label(buttons, text="")
+            self.saved_label = ttk.Label(buttons, text="", style="Muted.TLabel")
             self.saved_label.pack(side="right", padx=8)
 
             log_frame = ttk.LabelFrame(self, text="Server output", padding=(6, 4))
-            log_frame.pack(fill="both", expand=True, padx=10, pady=(0, 10))
-            self.log = tk.Text(log_frame, font=("Consolas", 9), bg="#111111", fg="#dddddd",
-                               insertbackground="#dddddd", wrap="word", state="disabled")
+            log_frame.pack(fill="both", expand=True, padx=12, pady=(0, 12))
+            self.log = tk.Text(log_frame, font=("Consolas", 9), bg="#090C0F", fg="#C7D0D9",
+                               insertbackground="#C7D0D9", wrap="word", state="disabled",
+                               borderwidth=0, highlightthickness=0)
             self.log.tag_config("warn", foreground="#f0c420")
             self.log.tag_config("error", foreground="#ff6b6b")
             self.log.pack(fill="both", expand=True)
@@ -528,11 +704,11 @@ def run_gui():
         def _set_running_ui(self, running):
             if running:
                 pid = self.proc.pid if self.proc else "?"
-                self.status_label.config(text=f"● Running (PID {pid})", foreground="#2e9e4f")
+                self.status_label.config(text=f"● Running (PID {pid})", foreground="#3FB96B")
                 self.start_btn.config(state="disabled")
                 self.stop_btn.config(state="normal")
             else:
-                self.status_label.config(text="● Stopped", foreground="#888888")
+                self.status_label.config(text="● Stopped", foreground="#8B98A5")
                 self.start_btn.config(state="normal")
                 self.stop_btn.config(state="disabled")
 
