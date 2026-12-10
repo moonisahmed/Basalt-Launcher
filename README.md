@@ -2,6 +2,8 @@
 
 A small Windows GUI for a local [Basalt](https://github.com/jesdga95/basalt) inference server, styled after Basalt's own dashboard — dark theme, ember accent, and the Basalt mark as its logo and icon.
 
+![Basalt Launcher running a local Basalt server](screenshot.png)
+
 - Shows the settings from `basalt_config.json` in editable fields (Model / Engine / Server)
 - **Save** validates the values and writes them back to `basalt_config.json`, keeping a timestamped `.bak` backup and preserving any keys the app doesn't know about
 - **Start** runs `bin\basalt.exe serve --config basalt_config.json` invisibly — no console window — and streams the server output into a log pane, with warnings in amber and errors in red
