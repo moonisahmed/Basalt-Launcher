@@ -274,6 +274,7 @@ def run_gui():
     from tkinter import filedialog, messagebox, ttk
 
     CREATE_NEW_PROCESS_GROUP = getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+    CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
     class Launcher(tk.Tk):
         def __init__(self):
@@ -455,7 +456,8 @@ def run_gui():
                 self.proc = subprocess.Popen(
                     cmd, cwd=self.root_folder,
                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                    text=True, bufsize=1, creationflags=CREATE_NEW_PROCESS_GROUP,
+                    text=True, bufsize=1,
+                    creationflags=CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW,
                 )
             except OSError as exc:
                 messagebox.showerror("Basalt Launcher", f"Could not start Basalt: {exc}")
