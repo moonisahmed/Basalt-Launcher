@@ -8,6 +8,8 @@ A small Windows GUI for a local [Basalt](https://github.com/jesdga95/basalt) inf
 - **Stop** shuts the server down gracefully, falling back to killing the process tree
 - Drop the exe in the Basalt folder and it finds the config by itself; anywhere else, it remembers the folder you picked last time
 
+<img width="885" height="1026" alt="Screenshot 2026-12-10 031935" src="https://github.com/user-attachments/assets/53beec28-a578-4e41-8a07-0ff570b11a3b" />
+
 ## Download
 
 Grab `BasaltLauncher.exe` from the [**Releases**](https://github.com/moonisahmed/Basalt-Launcher/releases) page — a single file, no Python needed. Double-click to run.
