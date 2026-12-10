@@ -261,6 +261,20 @@ def save_remembered_folder(folder):
         pass  # remembering the folder is a convenience, never fatal
 
 
+def classify_log_line(line):
+    """Return the log-pane tag for a line: 'error', 'warn', or None.
+
+    Critical and error lines win over warnings (Basalt's RAM-critical line
+    contains both words).
+    """
+    low = line.lower()
+    if "critical" in low or "error" in low or "failed" in low:
+        return "error"
+    if "warn" in low:
+        return "warn"
+    return None
+
+
 # --------------------------------------------------------------------------
 # GUI
 # --------------------------------------------------------------------------
@@ -274,6 +288,7 @@ def run_gui():
     from tkinter import filedialog, messagebox, ttk
 
     CREATE_NEW_PROCESS_GROUP = getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
+    CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
     class Launcher(tk.Tk):
         def __init__(self):
@@ -355,6 +370,8 @@ def run_gui():
             log_frame.pack(fill="both", expand=True, padx=10, pady=(0, 10))
             self.log = tk.Text(log_frame, font=("Consolas", 9), bg="#111111", fg="#dddddd",
                                insertbackground="#dddddd", wrap="word", state="disabled")
+            self.log.tag_config("warn", foreground="#f0c420")
+            self.log.tag_config("error", foreground="#ff6b6b")
             self.log.pack(fill="both", expand=True)
 
         # -- folder / loading ------------------------------------------------
@@ -455,7 +472,8 @@ def run_gui():
                 self.proc = subprocess.Popen(
                     cmd, cwd=self.root_folder,
                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                    text=True, bufsize=1, creationflags=CREATE_NEW_PROCESS_GROUP,
+                    text=True, bufsize=1,
+                    creationflags=CREATE_NEW_PROCESS_GROUP | CREATE_NO_WINDOW,
                 )
             except OSError as exc:
                 messagebox.showerror("Basalt Launcher", f"Could not start Basalt: {exc}")
@@ -533,7 +551,12 @@ def run_gui():
 
         def _append_log(self, text):
             self.log.config(state="normal")
-            self.log.insert("end", text)
+            for line in text.splitlines(True):
+                tag = classify_log_line(line)
+                if tag:
+                    self.log.insert("end", line, tag)
+                else:
+                    self.log.insert("end", line)
             self.log.see("end")
             self.log.config(state="disabled")
 
