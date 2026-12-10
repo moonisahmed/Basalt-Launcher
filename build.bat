@@ -8,8 +8,9 @@ echo Installing PyInstaller (first run only)...
 py -3.12 -m pip install --user pyinstaller
 if errorlevel 1 goto :fail
 
+if exist icon.ico (set ICONARG=--icon icon.ico) else (set ICONARG=)
 echo Building BasaltLauncher.exe...
-py -3.12 -m PyInstaller --onefile --windowed --name BasaltLauncher --distpath dist --workpath build --specpath build basalt_launcher.py
+py -3.12 -m PyInstaller --onefile --windowed --name BasaltLauncher %ICONARG% --distpath dist --workpath build --specpath build basalt_launcher.py
 if errorlevel 1 goto :fail
 
 echo.
