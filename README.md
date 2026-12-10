@@ -2,6 +2,12 @@
 
 A small Windows GUI for a local [Basalt](https://github.com/jesdga95/basalt) inference server.
 
+## Download
+
+Grab `BasaltLauncher.exe` from the [**Releases**](https://github.com/moonisahmed/Basalt-Launcher/releases) page — a single file, no Python needed. Double-click to run; on first launch it asks for your Basalt folder.
+
+To cut a new release: Actions → **Build Windows exe** → **Run workflow**, and enter a tag like `v1.0.0` in the *Release tag* field. The workflow builds the exe and publishes it as a release. A plain run (no tag) only uploads a build artifact. Pushing a `v*` tag from git also publishes a release.
+
 - Shows the settings from `basalt_config.json` in editable fields (Model / Engine / Server)
 - **Save** validates the values and writes them back to `basalt_config.json`, keeping a timestamped `.bak` backup and preserving any keys the app doesn't know about
 - **Start** runs `bin\basalt.exe serve --config basalt_config.json` and streams the server output into a log pane
