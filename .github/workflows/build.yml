@@ -28,7 +28,7 @@ jobs:
         run: pip install pyinstaller
 
       - name: Build single-file exe (no console window)
-        run: pyinstaller --onefile --windowed --name BasaltLauncher basalt_launcher.py
+        run: pyinstaller --onefile --windowed --name BasaltLauncher --icon icon.ico basalt_launcher.py
 
       - name: Upload exe as artifact
         uses: actions/upload-artifact@v4
