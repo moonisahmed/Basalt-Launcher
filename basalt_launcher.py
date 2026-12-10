@@ -213,6 +213,25 @@ def save_config(path, config):
 
 
 # --------------------------------------------------------------------------
+# Finding the Basalt folder
+# --------------------------------------------------------------------------
+
+def app_folder():
+    """The folder this app runs from (the exe's folder when frozen)."""
+    if getattr(sys, "frozen", False):  # PyInstaller exe
+        return Path(sys.executable).parent
+    return Path(__file__).resolve().parent
+
+
+def detect_beside_app():
+    """If basalt_config.json sits beside the app, that folder wins."""
+    folder = app_folder()
+    if config_path_for(folder).exists():
+        return str(folder)
+    return None
+
+
+# --------------------------------------------------------------------------
 # Remembered Basalt folder
 # --------------------------------------------------------------------------
 
@@ -273,7 +292,7 @@ def run_gui():
             self._build_ui()
             self.protocol("WM_DELETE_WINDOW", self._on_close)
 
-            folder = remember_folder()
+            folder = detect_beside_app() or remember_folder()
             if folder:
                 self._set_folder(folder)
             else:
