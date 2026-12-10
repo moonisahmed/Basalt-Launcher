@@ -2,11 +2,17 @@ name: Build Windows exe
 
 on:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag to publish (e.g. v1.0.0). Leave empty for a plain artifact build."
+        required: false
+        default: ""
   push:
     branches: [main]
-    paths:
-      - basalt_launcher.py
-      - .github/workflows/build.yml
+    tags: ["v*"]
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -29,3 +35,16 @@ jobs:
         with:
           name: BasaltLauncher-exe
           path: dist/BasaltLauncher.exe
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.release_tag != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag || github.ref_name }}
+          name: Basalt Launcher ${{ inputs.release_tag || github.ref_name }}
+          files: dist/BasaltLauncher.exe
+          body: |
+            Single-file Windows build of Basalt Launcher.
+
+            Download **BasaltLauncher.exe** below and double-click to run — no Python needed.
+            On first launch it asks for your Basalt folder (the one containing basalt_config.json).
