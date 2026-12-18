@@ -39,6 +39,7 @@ MODEL_FIELDS = [
 
 ENGINE_FIELDS = [
     ("resident-experts", "bool", "Resident experts", None),
+    ("resident-budget-gib", "float", "Resident budget (GiB)", (0.0, None)),
     ("ram-reserve-mib", "int", "RAM reserve (MiB)", (0, None)),
     ("checkpoint-pool-mib", "int", "Checkpoint pool (MiB)", (0, None)),
     ("vram-reserve-mib", "int", "VRAM reserve (MiB)", (0, None)),
@@ -517,7 +518,8 @@ def run_gui():
                         widget.grid(row=row, column=1, sticky="w", pady=1)
                     elif kind == "choice":
                         var = tk.StringVar(value="")
-                        widget = ttk.Combobox(group, textvariable=var, values=extra, state="readonly", width=44)
+                        choices = extra if isinstance(extra, list) else []
+                        widget = ttk.Combobox(group, textvariable=var, values=choices, state="readonly", width=44)
                         widget.grid(row=row, column=1, sticky="w", pady=1)
                     else:
                         var = tk.StringVar(value="")
